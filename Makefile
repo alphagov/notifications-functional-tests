@@ -60,7 +60,7 @@ env-smoke-tests: env-environment-check
 
 .PHONY: env-provider-tests
 env-provider-tests: env-environment-check
-	@./scripts/env-test.sh "${ENVIRONMENT}" tests/provider_delivery/test_provider_delivery_email.py tests/provider_delivery/test_provider_delivery_sms.py
+	@./scripts/env-test.sh "${ENVIRONMENT}" tests/provider_delivery/test_provider_delivery_email.py tests/provider_delivery/test_provider_delivery_sms.py tests/provider_delivery/test_provider_successful_receipts.py
 
 .PHONY: lint
 lint: ## Run static analysis
