@@ -1244,9 +1244,11 @@ class PageWithCsvPreview(BasePage):
 class PageWithSendToMultipleButton(BasePage):
     send_button = (
         By.XPATH,
-        "//*[self::a or self::button]"
-        "[contains(@class, 'govuk-button') and not(contains(@class, 'govuk-button--secondary'))]"
-        "[contains(., 'Send')]",
+        (
+            "//*[self::a or self::button]"
+            "[contains(@class, 'govuk-button') and not(contains(@class, 'govuk-button--secondary'))]"
+            "[contains(., 'Send')]"
+        ),
     )
 
     def get_send_button(self):
