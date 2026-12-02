@@ -15,9 +15,12 @@ bootstrap: ## Install build dependencies
 	mkdir -p logs screenshots
 	uv pip install -r requirements_for_test.txt
 
-.PHONY: freeze-requirements
-freeze-requirements: ## create static requirements_for_test.txt
+.PHONY: install-utils
+install-utils: ## temporarily install notifications-utils to use the version_tools module
 	uv pip install -r requirements.txt
+
+.PHONY: freeze-requirements
+freeze-requirements: install-utils ## create static requirements_for_test.txt
 	python -c "from notifications_utils.version_tools import copy_config; copy_config()"
 	uv pip compile requirements_for_test.in --output-file requirements_for_test.txt $(EXTRA_UV_PIP_COMPILE_FLAGS)
 	uv pip sync requirements_for_test.txt
@@ -86,5 +89,5 @@ generate-local-dev-db-fixtures:
 	$(MAKE) -C ../notifications-local generate-local-dev-db-fixtures
 
 .PHONY: bump-utils
-bump-utils:  # Bump notifications-utils package to latest version
+bump-utils: install-utils  # Bump notifications-utils package to latest version
 	${PYTHON_EXECUTABLE_PREFIX}python -c "from notifications_utils.version_tools import upgrade_version; upgrade_version()"
