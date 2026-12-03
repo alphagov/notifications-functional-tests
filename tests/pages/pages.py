@@ -287,7 +287,7 @@ class BasePage:
         element.click()
 
     def get_errors(self):
-        error_message = (By.CSS_SELECTOR, ".banner-dangerous")
+        error_message = (By.CSS_SELECTOR, ".banner--dangerous, .banner-dangerous")
         errors = self.wait_for_element(error_message)
         return errors.text.strip()
 
