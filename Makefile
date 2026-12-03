@@ -3,8 +3,6 @@ SHELL := /bin/bash
 
 NOTIFY_CREDENTIALS ?= ~/.notify-credentials
 
-EXCLUDE_REQUIREMENTS_NEWER_THAN_DAYS ?= 30
-
 
 .PHONY: help
 help:
@@ -27,7 +25,7 @@ freeze-requirements: install-utils ## create static requirements_for_test.txt
 
 .PHONY: refreeze-requirements
 refreeze-requirements: ## Upgrade unpinned requirements
-	EXTRA_UV_PIP_COMPILE_FLAGS="--upgrade --exclude-newer $(EXCLUDE_REQUIREMENTS_NEWER_THAN_DAYS)d" make freeze-requirements
+	EXTRA_UV_PIP_COMPILE_FLAGS="--upgrade" make freeze-requirements
 
 .PHONY: clean
 clean: ## Remove temporary files
