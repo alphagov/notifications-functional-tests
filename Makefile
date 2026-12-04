@@ -47,21 +47,6 @@ prod:
 	$(eval export ENVIRONMENT=prod)
 	@true
 
-env-environment-check:
-	@test -n "${ENVIRONMENT}" || (echo "ENVIRONMENT variable is not set"; exit 1)
-
-.PHONY: env-functional-tests
-env-functional-tests: env-environment-check
-	@./scripts/env-test.sh "${ENVIRONMENT}" tests/notifications/functional_tests tests/document_download/functional_tests
-
-.PHONY: env-smoke-tests
-env-smoke-tests: env-environment-check
-	@./scripts/env-test.sh "${ENVIRONMENT}" tests/notifications/smoke_tests tests/document_download/smoke_tests
-
-.PHONY: env-provider-tests
-env-provider-tests: env-environment-check
-	@./scripts/env-test.sh "${ENVIRONMENT}" tests/provider_delivery/test_provider_delivery_email.py tests/provider_delivery/test_provider_delivery_sms.py
-
 .PHONY: lint
 lint: ## Run static analysis
 	ruff check .
