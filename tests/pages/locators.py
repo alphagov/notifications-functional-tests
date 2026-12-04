@@ -111,7 +111,7 @@ class ViewEmailTemplatePageLocators(ViewTemplatePageLocators):
     FILE_ADDED_COUNT_TEXT = (By.CSS_SELECTOR, "span[class='email-files-selected-counter']")
     PAGE_BANNER_TEXT = (
         By.CSS_SELECTOR,
-        "div[class='banner-default-with-tick'], div[class='banner--with-tick']",
+        ".banner-default-with-tick, .banner--with-tick",
     )
     DELETE_TEMPLATE_LINK = (By.XPATH, "//a[contains(text(), 'Delete this template')]")
     TEMPLATE_DELETION_CONFIRMATION_BUTTON = (By.CSS_SELECTOR, "button[name='delete'][type='submit']")
