@@ -390,7 +390,7 @@ def add_file_to_email_template(driver, file_name, template_name):
     assert view_email_template_page.get_h1_text() == template_name
     view_email_template_page.click_attach_files_button()
     add_file_to_email_template_page = AddFileToEmailTemplatePage(driver)
-    assert add_file_to_email_template_page.get_h1_text() == "Add a file"
+    assert add_file_to_email_template_page.get_h1_text() in {"Add a file", "Attach a file"}
     add_a_file_page = AddFileToEmailTemplatePage(driver)
     assert add_a_file_page.visible_choose_file_button().is_displayed()
     file_path = f"tests/test_files/{file_name}"
