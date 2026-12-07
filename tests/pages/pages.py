@@ -2009,7 +2009,7 @@ class UnsubscribeRequestReportPage(BasePage):
 
 class PreviewSendFileViaEmailDownloadPages(BasePage):
     BANNER_TITLE = (By.CSS_SELECTOR, "#govuk-notification-banner-title")
-    BANNER_HEADER = (By.CSS_SELECTOR, "p[class='govuk-notification-banner__heading']")
+    BANNER_HEADER = (By.CSS_SELECTOR, "p.govuk-notification-banner__heading")
 
     def get_banner_title(self):
         element = self.wait_for_element(PreviewSendFileViaEmailDownloadPages.BANNER_TITLE)
@@ -2021,7 +2021,7 @@ class PreviewSendFileViaEmailDownloadPages(BasePage):
 
 
 class PreviewYouHaveAFileToDownloadPage(PreviewSendFileViaEmailDownloadPages):
-    continue_button = (By.CSS_SELECTOR, "a[role='button'][class='govuk-button']")
+    continue_button = (By.CSS_SELECTOR, "a.govuk-button[role='button']")
 
     def click_continue_button(self):
         element = self.wait_for_element(PreviewYouHaveAFileToDownloadPage.continue_button)
